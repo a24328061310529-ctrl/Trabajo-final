@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabriel Treviño Flores</title></title>
+    
+    <style>
+        /* ========================================================
+           1. CONFIGURACIÓN GENERAL Y DISEÑO AZUL GAMER
+           ======================================================== */
+        :root {
+            --azul-oscuro: #0a1118;
+            --azul-medio: #121f2d;
+            --azul-componente: #1b2f46;
+            --azul-neon: #00f2fe;
+            --azul-electrico: #0077ff;
+            --texto-principal: #f0f6fc;
+            --texto-secundario: #8b9bb4;
+        }
+
+        body {
+            background-color: var(--azul-oscuro);
+            color: var(--texto-principal);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            color: #ffffff;
+            margin-top: 20px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-shadow: 0 0 12px rgba(0, 242, 254, 0.6);
+            font-weight: 800;
+        }
+
+        h3.author-name {
+            font-size: 1.1rem;
+            color: var(--azul-neon);
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-weight: 400;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        /* ========================================================
+           2. CONTENEDOR DEL BUSCADOR (ESTABLE)
+           ======================================================== */
+        .search-container-box {
+            background-color: var(--azul-medio);
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--azul-componente);
+            margin-bottom: 35px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        #search-input {
+            flex: 1;
+            background-color: var(--azul-oscuro);
+            border: 2px solid var(--azul-componente);
+            color: #ffffff;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        #search-input:focus {
+            border-color: var(--azul-neon);
+        }
+
+        #search-btn {
+            background-color: var(--azul-electrico);
+            color: #ffffff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+            box-shadow: 0 0 10px rgba(0, 119, 255, 0.4);
+            transition: background-color 0.2s ease;
+        }
+
+        #search-btn:hover {
+            background-color: #0055cc;
+        }
+
+        .filters-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filters-container select {
+            flex: 1;
+            min-width: 140px;
+            background-color: var(--azul-oscuro);
+            border: 2px solid var(--azul-componente);
+            color: #ffffff;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .filters-container select:focus {
+            border-color: var(--azul-neon);
+        }
+
+        /* ========================================================
+           3. GRILLA DE JUEGOS VERTICAL (IMÁGENES CORREGIDAS)
+           ======================================================== */
+        .games-grid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            width: 100%;
+            max-width: 520px;
+            padding: 0 20px 50px 20px;
+            box-sizing: border-box;
+        }
+
+        .game-card {
+            background-color: var(--azul-medio);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--azul-componente);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--azul-neon);
+        }
+
+        .game-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid var(--azul-componente);
+        }
+
+        .game-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: #162637;
+            border-bottom: 1px solid var(--azul-componente);
+        }
+
+        .game-info h2 {
+            margin: 0;
+            font-size: 1.25rem;
+            color: #ffffff;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .game-info .genre-badge {
+            background-color: var(--azul-electrico);
+            color: #ffffff;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .game-details {
+            padding: 18px 20px;
+            background-color: var(--azul-medio);
+            text-align: left;
+        }
+
+        .game-details h4 {
+            margin: 0 0 5px 0;
+            font-size: 12px;
+            color: var(--azul-neon);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .game-details p {
+            margin: 0 0 15px 0;
+            font-size: 14px;
+            color: var(--texto-principal);
+            line-height: 1.4;
+        }
+
+        .game-details p.meta-info {
+            color: var(--texto-secundario);
+            margin-bottom: 0;
+        }
+
+        .loading-text {
+            font-size: 16px;
+            font-weight: 500;
+            text-align: center;
+            width: 100%;
+            color: var(--azul-neon);
+            padding: 20px;
+        }
+
+        /* ========================================================
+           4. MENÚ DE NAVEGACIÓN DE UNIDADES
+           ======================================================== */
+        .custom-navbar {
+            background-color: var(--azul-medio) !important;
+            border-bottom: 2px solid var(--azul-componente) !important;
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            width: 100% !important;
+            padding: 10px 20px !important;
+            box-sizing: border-box !important;
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 10000 !important;
+        }
+
+        .custom-navbar .brand {
+            color: var(--azul-neon) !important;
+            font-size: 18px !important;
+            font-weight: bold !important;
+            text-decoration: none !important;
+        }
+
+        .custom-navbar .nav-links {
+            display: flex !important;
+            flex-direction: row !important;
+            gap: 15px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            list-style: none !important;
+        }
+
+        .custom-navbar .dropdown {
+            position: relative !important;
+        }
+
+        .custom-navbar .dropdown-toggle {
+            color: #ffffff !important;
+            text-decoration: none !important;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            padding: 5px 8px !important;
+            cursor: pointer;
+        }
+
+        .custom-navbar .dropdown .dropdown-menu {
+            display: none !important;
+            position: absolute !important;
+            top: 100% !important;
+            right: 0 !important;
+            background-color: var(--azul-medio) !important;
+            min-width: 160px !important;
+            border-radius: 6px !important;
+            list-style: none !important;
+            border: 1px solid var(--azul-componente) !important;
+            padding: 5px 0 !important;
+            margin: 0 !important;
+            z-index: 10005 !important;
+        }
+
+        .custom-navbar .dropdown:hover > .dropdown-menu {
+            display: block !important;
+        }
+
+        .custom-navbar .dropdown-menu li a {
+            color: var(--texto-principal) !important; 
+            padding: 10px 15px !important;
+            text-decoration: none !important;
+            display: block !important;
+            font-size: 13px !important;
+            text-align: left !important;
+        }
+
+        .custom-navbar .dropdown-menu li a:hover {
+            background-color: var(--azul-componente) !important;
+            color: var(--azul-neon) !important;
+        }
+
+        @media (max-width: 480px) {
+            .custom-navbar { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+ <nav class="custom-navbar">
+        <a class="brand" href="inicio.html">Inicio</a>
+        <ul class="nav-links">
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 1 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="meterdatos01.html"> demon slayer</a></a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 2 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="relaciones02.html">🎬 Tabla Directores/Películas</a></li>
+                    <li><a href="capturadatosrelacionados.html">🦸 Cómics Marvel</a></li>
+<li><a href="xmen.html">🦸 registrar xmen</a></li>
+                    
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 3 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="Gabriel Treviño Flores pokedex1.html">🐙 Pokémon API</a></li>
+                    <li><a href="películas.html">🍿 Películas API</a></li>
+                    <li><a href="index.html">🎮 Videojuegos API</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+<div class="container">
+    <h1>Buscador de Videojuegos</h1>
+    <h3 class="author-name">Gabriel Treviño Flores</h3>
+ 
+    <div class="search-container-box">  
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Busca un juego... (Ej: GTA, Portal, Minecraft, Outlast)">
+            <button id="search-btn">Buscar</button>
+        </div>
+        
+        <div class="filters-container">
+            <select id="platform-select">
+                <option value="">Todas las Compañías</option>
+                <option value="Nintendo">Nintendo</option>
+                <option value="Sony">Sony PlayStation</option>
+                <option value="PC">PC Gaming</option>
+                <option value="Xbox">Microsoft Xbox</option>
+            </select>
+
+            <select id="genre-select">
+                <option value="">Todos los Tipos</option>
+                <option value="Terror">Terror / Survival</option>
+                <option value="Acción">Acción / Aventura</option>
+                <option value="Estrategia">Estrategia / Rol</option>
+                <option value="Disparos">Shooter / Disparos</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<main id="games-container" class="games-grid"></main>
+
+<script>
+    // BASE DE DATOS LOCAL CON ENLACES DE IMÁGENES PÚBLICOS ULTRA ESTABLES (SIN BLOQUEOS)
+    const API_SIMULADA = [
+        { id: 1, title: "Grand Theft Auto V", genre: "Acción", platform: "PC", img: "https://images.gamebanana.com/img/ss/mods/530-90_5b3fc8f2445cc.jpg", desc: "Mundo abierto criminal ambientado en la caótica ciudad de Los Santos.", publisher: "Rockstar Games" },
+        { id: 2, title: "Outlast", genre: "Terror", platform: "PC", img: "https://images.squarespace-cdn.com/content/v1/52251dc3e4b009e4fb699b80/1378318356947-I3P88VTYCST0270VZZ17/Outlast_Key_Art_1080p.jpg", desc: "Sobrevive en un hospital psiquiátrico abandonado usando solo una cámara de video con visión nocturna.", publisher: "Red Barrels" },
+        { id: 3, title: "The Legend of Zelda: BOTW", genre: "Acción", platform: "Nintendo", img: "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_1200,f_auto,q_auto/v1/en_US/games/switch/t/the-legend-of-zelda-breath-of-the-wild-switch/hero?_a=AJADWI0", desc: "Explora el vasto reino de Hyrule destruido con total libertad y devuelve la paz a la tierra.", publisher: "Nintendo" },
+        { id: 4, title: "Resident Evil 4", genre: "Terror", platform: "Sony", img: "https://c4.walpaper.ca/wallpapers/189/547/905/resident-evil-4-biohazard-4-leon-scott-kennedy-wallpaper-preview.jpg", desc: "El agente Leon S. Kennedy viaja a una tétrica aldea europea para rescatar a la hija del presidente.", publisher: "Capcom" },
+        { id: 5, title: "Portal 2", genre: "Acción", platform: "PC", img: "https://cdn.akamai.steamstatic.com/steam/apps/620/capsule_616x353.jpg", desc: "Resuelve acertijos de física usando portales dimensionales y burla los planes de la IA GLaDOS.", publisher: "Valve" },
+        { id: 6, title: "Silent Hill 2", genre: "Terror", platform: "Sony", img: "https://cdn.akamai.steamstatic.com/steam/apps/2124490/capsule_616x353.jpg", desc: "Explora un pueblo misterioso cubierto de una densa niebla mientras enfrentas tus peores traumas.", publisher: "Konami" },
+        { id: 7, title: "Elden Ring", genre: "Estrategia", platform: "Xbox", img: "https://cdn.akamai.steamstatic.com/steam/apps/1245620/capsule_616x353.jpg", desc: "Ábrete paso por las Tierras Intermedias para reclamar las runas mágicas y convertirte en el Señor del Círculo.", publisher: "FromSoftware" },
+        { id: 8, title: "Super Mario Odyssey", genre: "Acción", platform: "Nintendo", img: "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_1200,f_auto,q_auto/v1/en_US/games/switch/s/super-mario-odyssey-switch/hero?_a=AJADWI0", desc: "Viaja junto a Cappy a través de reinos increíbles en 3D para rescatar a la princesa Peach de Bowser.", publisher: "Nintendo" },
+        { id: 9, title: "Dead by Daylight", genre: "Terror", platform: "Xbox", img: "https://cdn.akamai.steamstatic.com/steam/apps/381210/capsule_616x353.jpg", desc: "Juego multijugador asimétrico donde un asesino despiadado caza a cuatro supervivientes.", publisher: "Behavior Interactive" },
+        { id: 10, title: "Minecraft", genre: "Estrategia", platform: "PC", img: "https://cdn.akamai.steamstatic.com/steam/apps/2653300/capsule_616x353.jpg", desc: "Construye, sobrevive y explora mundos infinitos generados por bloques matemáticos.", publisher: "Mojang Studios" },
+        { id: 11, title: "Halo", genre: "Disparos", platform: "Xbox", img: "https://cdn.akamai.steamstatic.com/steam/apps/976730/capsule_616x353.jpg", desc: "Toma el control del Jefe Maestro y lucha contra el Covenant en un misterioso mundo anillo artificial.", publisher: "Bungie / Microsoft" },
+        { id: 12, title: "Call of Duty: Black Ops", genre: "Disparos", platform: "Sony", img: "https://cdn.akamai.steamstatic.com/steam/apps/42700/capsule_616x353.jpg", desc: "Operaciones encubiertas e historias de espionaje bélico durante los momentos más críticos de la Guerra Fría.", publisher: "Activision" },
+        { id: 13, title: "Super Smash Bros. Ultimate", genre: "Acción", platform: "Nintendo", img: "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_1200,f_auto,q_auto/v1/en_US/games/switch/s/super-smash-bros-ultimate-switch/hero?_a=AJADWI0", desc: "El juego de lucha definitivo donde los personajes más icónicos de los videojuegos se enfrentan.", publisher: "Nintendo" },
+        { id: 14, title: "The Witcher 3", genre: "Estrategia", platform: "PC", img: "https://cdn.akamai.steamstatic.com/steam/apps/292030/capsule_616x353.jpg", desc: "Encarna al cazador de monstruos Geralt de Rivia en busca de su hija adoptiva en un mundo medieval.", publisher: "CD Projekt Red" },
+        { id: 15, title: "Left 4 Dead 2", genre: "Terror", platform: "PC", img: "https://cdn.akamai.steamstatic.com/steam/apps/550/capsule_616x353.jpg", desc: "Cooperativo de acción donde cuatro supervivientes deben abrirse paso entre hordas masivas de infectados.", publisher: "Valve" },
+        { id: 16, title: "Doom Eternal", genre: "Disparos", platform: "Xbox", img: "https://cdn.akamai.steamstatic.com/steam/apps/782330/capsule_616x353.jpg", desc: "Las armadas del infierno han invadido la Tierra. Conviértete en el Slayer y despedaza demonios.", publisher: "id Software" },
+        { id: 17, title: "God of War", genre: "Acción", platform: "Sony", img: "https://cdn.akamai.steamstatic.com/steam/apps/1593500/capsule_616x353.jpg", desc: "Kratos deja atrás su venganza contra el Olimpo y viaja a las tierras nórdicas junto a su hijo Atreus.", publisher: "Santa Monica Studio" },
+        { id: 18, title: "Overwatch", genre: "Disparos", platform: "PC", img: "https://images.blzstatic.com/overwatch/prologos/overwatch-share.jpg", desc: "Enfréntate en combates por equipos eligiendo entre un amplio elenco de héroes con habilidades únicas.", publisher: "Blizzard" },
+        { id: 19, title: "Dark Souls III", genre: "Estrategia", platform: "Sony", img: "https://cdn.akamai.steamstatic.com/steam/apps/374320/capsule_616x353.jpg", desc: "Un desafío permanente de rol donde debes encender la llama antes de que el mundo caiga en la oscuridad.", publisher: "FromSoftware" },
+        { id: 20, title: "Five Nights at Freddy's", genre: "Terror", platform: "PC", img: "https://cdn.akamai.steamstatic.com/steam/apps/319510/capsule_616x353.jpg", desc: "Sobrevive tu turno como guardia nocturno vigilando las cámaras de una pizzería llena de animatrónicos.", publisher: "Scott Cawthon" }
+    ];
+
+    const searchInput = document.getElementById('search-input');
+    const searchBtn = document.getElementById('search-btn');
+    const platformSelect = document.getElementById('platform-select');
+    const genreSelect = document.getElementById('genre-select');
+    const gamesContainer = document.getElementById('games-container');
+
+    function filterAndRenderGames(e) {
+        if (e) e.preventDefault(); // Detiene recargas involuntarias al usar teclado móvil
+
+        const searchText = searchInput.value.toLowerCase().trim();
+        const selectedPlatform = platformSelect.value;
+        const selectedGenre = genreSelect.value;
+
+        const filtered = API_SIMULADA.filter(game => {
+            const matchesSearch = game.title.toLowerCase().includes(searchText);
+            const matchesPlatform = selectedPlatform === "" || game.platform === selectedPlatform;
+            const matchesGenre = selectedGenre === "" || game.genre === selectedGenre;
+            
+            return matchesSearch && matchesPlatform && matchesGenre;
+        });
+
+        renderGamesList(filtered);
+    }
+
+    function renderGamesList(list) {
+        gamesContainer.innerHTML = "";
+
+        if (list.length === 0) {
+            gamesContainer.innerHTML = '<p class="loading-text">No se encontraron videojuegos con esos criterios.</p>';
+            return;
+        }
+
+        list.forEach(game => {
+            const card = document.createElement('div');
+            card.classList.add('game-card');
+
+            // Agregado el evento 'onerror' para que si falla una imagen, dibuje un cuadro elegante en vez de verse roto
+            card.innerHTML = `
+                <img src="${game.img}" alt="${game.title}" onerror="this.onerror=null; this.src='https://placehold.co/520x230/121f2d/00f2fe?text=${encodeURIComponent(game.title)}'">
+                <div class="game-info">
+                    <h2>${game.title}</h2>
+                    <span class="genre-badge">${game.genre}</span>
+                </div>
+                <div class="game-details">
+                    <h4>Sinopsis del Título</h4>
+                    <p>${game.desc}</p>
+                    <h4>Plataforma / Compañía</h4>
+                    <p class="meta-info">🎮 Disponible en: ${game.platform} | 🏢 Desarrollado por: ${game.publisher}</p>
+                </div>
+            `;
+            gamesContainer.appendChild(card);
+        });
+    }
+
+    // Eventos estables en tiempo real
+    searchBtn.addEventListener('click', filterAndRenderGames);
+    searchInput.addEventListener('input', filterAndRenderGames);
+    
+    searchInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            filterAndRenderGames(e);
+        }
+    });
+
+    platformSelect.addEventListener('change', filterAndRenderGames);
+    genreSelect.addEventListener('change', filterAndRenderGames);
+
+    // Carga inicial al cargar el documento
+    window.addEventListener('DOMContentLoaded', () => {
+        filterAndRenderGames();
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Gabriel Treviño Flores pokedex1.css">
+    <title>Gabriel Treviño Flores</title>
+    
+    <style>
+    
+body {
+    background-color: #c70102; /* Rojo clásico de Pokédex */
+    font-family: 'Franklin Gothic Medium', Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2rem;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    margin-bottom: 20px;
+}
+
+/* Contenedor Principal (Alineación elástica) */
+.main-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 950px;
+    gap: 25px;
+    padding: 10px;
+}
+
+/* Secciones individuales */
+.poke-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Buscador */
+.search-container {
+    display: flex;
+    gap: 10px;
+}
+
+.placeholder {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+}
+
+.boton-busqueda {
+    background-color: #f9ee60; /* Amarillo del botón Buscar */
+    color: black;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* Recuadro Blanco del Pokémon */
+.image-wrapper {
+    background-color: #ffffff;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.pokeImg {
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+}
+
+/* Tarjeta Oscura de la Derecha */
+.info-container {
+    background-color: #2b2b2b; /* Fondo oscuro */
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Estilos especiales para tu foto de avatar fija */
+.avatar-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.avatar-img {
+    width: 100%;
+    height: auto;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Datos del Pokémon */
+.stat-item {
+    padding: 8px 0;
+    font-size: 1.2rem;
+    border-bottom: 1px solid #444;
+}
+
+.name {
+    color: #f9ee60;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* DISEÑO PARA COMPUTADORA (PANTALLAS GRANDES) */
+/* Esto es lo que hace que se pongan uno al lado del otro como en tu foto */
+@media (min-width: 768px) {
+    .main-container {
+        flex-direction: row; 
+        align-items: flex-start;
+    }
+
+    .poke-card {
+        flex: 1; /* Toma la mitad izquierda */
+    }
+
+    .info-container {
+        flex: 12; /* Toma la mitad derecha */
+    }
+}
+    
+        :root {
+            --azul-medio: #172a45;
+            --azul-componente: #30475e;
+            --azul-neon: #00f2fe;
+            --texto-parrafo: #e2f0f9;
+        }
+        .custom-navbar {
+            width: 100%;
+            background-color: var(--azul-medio);
+            border-bottom: 2px solid var(--azul-componente);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 2000;
+        }
+        .custom-navbar .brand {
+            color: var(--azul-neon);
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            text-shadow: 0 0 8px rgba(0, 242, 254, 0.4);
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+        .dropdown {
+            position: relative;
+        }
+        .dropdown-toggle {
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 5px 10px;
+            display: block;
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: var(--azul-medio);
+            border: 1px solid var(--azul-componente);
+            list-style: none;
+            padding: 5px 0;
+            margin: 0;
+            border-radius: 4px;
+            min-width: 160px;
+            z-index: 1000;
+        }
+        .dropdown-menu li a {
+            color: var(--texto-parrafo);
+            padding: 10px 15px;
+            text-decoration: none;
+            display: block;
+            font-size: 13px;
+        }
+        .dropdown-menu li a:hover {
+            background-color: var(--azul-componente);
+            color: var(--azul-neon);
+        }
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        @media (max-width: 480px) {
+            .custom-navbar { flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="custom-navbar">
+        <a class="brand" href="inicio.html">Inicio</a>
+        <ul class="nav-links">
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 1 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="meterdatos01.html"> demon slayer</a></a></li>
+<li><a href="mostrar.html">👹 mostrar demon Slayer</a></li>        
+<li><a href="capturar.html">👹 capturar demon Slayer</a></li>                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 2 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="relaciones02.html">🎬 Tabla Directores/Películas</a></li>
+                    <li><a href="capturadatosrelacionados.html">🦸 Cómics Marvel</a></li>
+                    <li><a href="xmen.html">🦸 registrar xmen</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Unidad 3 ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="Gabriel Treviño Flores pokedex1.html">🐙 Pokémon API</a></li>
+                    <li><a href="películas.html">🍿 Películas API</a></li>
+                    <li><a href="index.html">🎮 Videojuegos API</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <h1>MAESTRO POKÉMON: GABRIEL TREVIÑO FLORES</h1>
+
+    <main class="main-container">
+        
+        <section class="poke-card">
+            <div class="search-container">
+                <input type="text" placeholder="Ej: Pikachu" id="pokeName" class="placeholder">
+                <button onclick="fetchPokemon()" class="boton-busqueda">Buscar</button>
+            </div>
+
+            <div class="image-wrapper">
+                <img src="./pokemon1.gif" alt="Pokémon" id="pokeImg" class="pokeImg">
+            </div>
+        </section>
+
+        <section class="info-container">
+            <div class="avatar-container">
+                <img src="./Gabriel Treviño Flores pokedex.png" alt="Gabriel Treviño Flores" class="avatar-img">
+            </div>
+
+            <div id="pokename" class="stat-item name"></div>
+            
+            <div class="stats-grid">
+                <div id="pokeHe" class="stat-item"></div>
+                <div id="pokeWe" class="stat-item"></div>
+                <div id="pokeType" class="stat-item"></div>
+                <div id="pokeitem" class="stat-item"></div>
+            </div>
+
+            <div class="moves-container" style="display: flex; flex-direction: column; gap: 5px; margin-top: 10px;">
+                <div id="pokemove1" class="stat-item"></div>
+                <div id="pokemove2" class="stat-item"></div>
+                <div id="pokemove3" class="stat-item"></div>
+            </div>
+
+            <div class="grafica-container" style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; margin-top: 15px;">
+                <canvas id="miCanvas"></canvas>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const fetchPokemon = () => {
+            const pokeNameInput = document.getElementById("pokeName");
+            let pokeName = pokeNameInput.value; 
+            pokeName = pokeName.toLowerCase().trim();
+            
+            if (!pokeName) return;
+
+            const url = `https://pokeapi.co/api/v2/pokemon/${pokeName}`;
+
+            fetch(url).then((res) => {
+                if (res.status != "200") {
+                    console.log(res);
+                    pokeImage("./pokemon1.gif"); // Imagen por defecto si no lo encuentra
+                } else {
+                    return res.json();
+                }
+            }).then((data) => {
+                if (data) {
+                    console.log(data);
+
+                    // Imagen del Pokémon
+                    let pokeImg = data.sprites.front_default;
+                    pokeImage(pokeImg);
+
+                    // --- Datos Básicos ---
+                    document.getElementById('pokename').innerHTML = `Nombre: ${data.forms[0].name.toUpperCase()}`;
+                    document.getElementById('pokeHe').innerHTML = `Altura: ${data.height / 10} m`; 
+                    document.getElementById('pokeWe').innerHTML = `Peso: ${data.weight / 10} kg`; 
+                    document.getElementById('pokeType').innerHTML = `Tipo: ${data.types.map(t => t.type.name).join(', ')}`;
+                    document.getElementById('pokeitem').innerHTML = `Habilidad: ${data.abilities[0]?.ability.name || 'N/A'}`;
+
+                    // Movimientos con validación
+                    document.getElementById('pokemove1').innerHTML = `Movimiento 1: ${data.moves[0]?.move.name || 'N/A'}`;
+                    document.getElementById('pokemove2').innerHTML = `Movimiento 2: ${data.moves[1]?.move.name || 'N/A'}`;
+                    document.getElementById('pokemove3').innerHTML = `Movimiento 3: ${data.moves[2]?.move.name || 'N/A'}`;
+
+                    // --- Lógica de la Gráfica Estadísticas ---
+                    const miCanvas = document.getElementById("miCanvas");
+                    if (miCanvas) {
+                        const ctx = miCanvas.getContext("2d");
+                        
+                        if (window.miCanva != undefined) {
+                            window.miCanva.destroy();
+                        }
+
+                        window.miCanva = new Chart(ctx, {
+                            type: "bar",
+                            data: {
+                                labels: ["HP", "Attack", "Defense", "Special-A", "Special-D", "Speed"],
+                                datasets: [{
+                                    label: data.forms[0].name.toUpperCase(),
+                                    data: [
+                                        data.stats[0].base_stat,
+                                        data.stats[1].base_stat,
+                                        data.stats[2].base_stat,
+                                        data.stats[3].base_stat,
+                                        data.stats[4].base_stat,
+                                        data.stats[5].base_stat
+                                    ],
+                                    backgroundColor: [
+                                        'rgba(255, 99, 132, 0.5)',
+                                        'rgba(54, 162, 235, 0.5)',
+                                        'rgba(255, 206, 86, 0.5)',
+                                        'rgba(75, 192, 192, 0.5)',
+                                        'rgba(153, 102, 255, 0.5)',
+                                        'rgba(255, 159, 64, 0.5)'
+                                    ],
+                                    borderColor: [
+                                        'rgba(255, 99, 132, 1)',
+                                        'rgba(54, 162, 235, 1)',
+                                        'rgba(255, 206, 86, 1)',
+                                        'rgba(75, 192, 192, 1)',
+                                        'rgba(153, 102, 255, 1)',
+                                        'rgba(255, 159, 64, 1)'
+                                    ],
+                                    borderWidth: 1
+                                }]
+                            },
+                            options: {
+                                plugins: {
+                                    legend: { labels: { color: 'white' } }
+                                },
+                                scales: {
+                                    y: { 
+                                        beginAtZero: true,
+                                        ticks: { color: 'white' }
+                                    },
+                                    x: {
+                                        ticks: {
+                                            color: 'white', 
+                                            font: { size: 11 }
+                                        }
+                                    }
+                                }
+                            }
+                        });
+                    }
+                }
+            });
+        };
+
+        const pokeImage = (url) => {
+            const pokePhoto = document.getElementById("pokeImg");
+            if (pokePhoto) {
+                pokePhoto.src = url;
+            }
+        };
+    </script>
+</body>
+</html>
